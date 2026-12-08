@@ -235,8 +235,8 @@ function closePolaroid() {
 
 function nextSequentialPhoto() {
   if (!app.photos.length) {
-    setDockOpen(true);
-    showToast('树上还没有照片，点右侧「＋ 添加回忆照片」就能挂满圣诞树 ✦');
+    showToast('先选几张你自己的照片，马上挂满圣诞树 ✦');
+    $('photoFileInput').click();
     return;
   }
   const next = currentPhotoIdx < 0 ? 0 : (currentPhotoIdx + 1) % app.photos.length;
@@ -245,6 +245,8 @@ function nextSequentialPhoto() {
 
 $('randomPhotoBtn').addEventListener('click', nextSequentialPhoto);
 $('quickPhotoBtn').addEventListener('click', nextSequentialPhoto);
+// 底部 ＋ 号：一键上传你自己的照片（只存在访客本机浏览器，不上传任何服务器）
+$('quickUploadBtn').addEventListener('click', () => $('photoFileInput').click());
 function flipToBack() {
   polaroidCard.classList.add('flipped');
   setTimeout(() => noteInput.focus(), 380);
